@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When No One Cares If a Photo Is Real | MintTims</title>
+  <style>
+    :root {
+      --paper: #fffdfa;
+      --ink: #121212;
+      --muted: #6a6a6a;
+      --rule: #e3dfd8;
+      --accent: #1f1f1f;
+      --body-width: 640px;
+      --wide-width: 960px;
+      --gutter: clamp(20px, 4vw, 44px);
+      --figure-width: min(calc(var(--body-width) * 1.5), calc(100vw - var(--gutter) * 2));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      padding: 0 var(--gutter);
+      position: sticky;
+      top: 0;
+      background: rgba(255, 253, 250, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      z-index: 10;
+      box-shadow: 0 8px 30px rgba(18, 18, 18, 0.08);
+    }
+
+    .masthead-inner {
+      max-width: var(--wide-width);
+      margin: 0 auto;
+      position: relative;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .corner-logo {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .logo {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      line-height: 1;
+      font-family: "Snell Roundhand", "Apple Chancery", "URW Chancery L", cursive;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-meta {
+      max-width: var(--body-width);
+      margin: 22px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .byline {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .dateline {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 32px var(--gutter) 80px;
+    }
+
+    .article-shell {
+      max-width: var(--wide-width);
+      margin: 0 auto;
+    }
+
+    .hero {
+      border-top: 3px solid var(--ink);
+      padding-top: 28px;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: clamp(2.25rem, 5vw, 4.5rem);
+      line-height: 0.97;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .dek {
+      max-width: 760px;
+      margin: 18px auto 0;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      line-height: 1.45;
+      color: #333;
+    }
+
+    .story {
+      max-width: var(--body-width);
+      margin: 0 auto;
+    }
+
+    .story p {
+      margin: 0 0 1.35rem;
+      font-size: 1.18rem;
+      line-height: 1.8;
+    }
+
+    .story .lead {
+      font-size: 1.25rem;
+    }
+
+    .story h2 {
+      margin: 3rem 0 1rem;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .pull-end {
+      font-size: 1.45rem;
+      line-height: 1.55;
+      margin-top: 2rem;
+    }
+
+    figure {
+      margin: 38px auto;
+      max-width: var(--figure-width);
+    }
+
+    .body-figure {
+      width: var(--figure-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .grid-2,
+    .grid-4 {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .huang-layout {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .huang-stack {
+      display: grid;
+      gap: 12px;
+      grid-template-rows: auto auto;
+    }
+
+    .huang-side {
+      height: 100%;
+    }
+
+    .huang-side .frame,
+    .huang-stack .frame {
+      width: 100%;
+    }
+
+    .huang-layout img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .huang-stack .frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .huang-side .frame {
+      height: 100%;
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .frame {
+      margin: 0;
+      background: #f3f0ea;
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .comparison-card {
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+    }
+
+    .comparison-label {
+      margin: 0 0 10px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .prompt-box {
+      margin-top: 18px;
+      border: 1px solid #d9d2c7;
+      background: #fcfbf8;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(18, 18, 18, 0.025);
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #e7e0d6;
+      background: #f7f3ec;
+    }
+
+    .prompt-title {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #302b27;
+    }
+
+    .prompt-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(110px, 110px));
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .prompt-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 110px;
+      min-width: 110px;
+      padding: 8px 10px;
+      border: 1px solid #cfc6b8;
+      background: #fffdfa;
+      color: #2e2a26;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+      text-align: center;
+    }
+
+    .prompt-action:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .prompt-code {
+      margin: 0;
+      padding: 16px 18px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #2f2c29;
+      background:
+        linear-gradient(#fbfaf7, #fbfaf7) padding-box,
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 1.68rem,
+          rgba(120, 108, 93, 0.06) 1.68rem,
+          rgba(120, 108, 93, 0.06) calc(1.68rem + 1px)
+        );
+    }
+
+    .utility-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 0;
+    }
+
+    .utility-links a {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid #c9c1b4;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .utility-links a:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .quiz-shell {
+      max-width: var(--figure-width);
+      margin: 28px auto 40px;
+      padding: 20px 18px 18px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: rgba(250, 247, 242, 0.7);
+    }
+
+    .caption-divider {
+      margin: 24px 0 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .quiz-title {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      line-height: 1.25;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quiz-intro {
+      margin: 0 auto 16px;
+      max-width: 720px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #444;
+      text-align: center;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .quiz-card {
+      margin: 0;
+    }
+
+    .quiz-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid #d8d1c6;
+      background: #f1ede7;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .quiz-image:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(18, 18, 18, 0.08);
+      border-color: #beb4a5;
+    }
+
+    .quiz-image:disabled {
+      cursor: default;
+    }
+
+    .quiz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-feedback {
+      margin: 0;
+      min-height: 1.6em;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #2d2d2d;
+    }
+
+    .quiz-feedback[data-state="success"] {
+      color: #0f5c2f;
+    }
+
+    .quiz-feedback[data-state="error"] {
+      color: #7a2d24;
+    }
+
+    .quiz-button {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid #c9c1b4;
+      background: transparent;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .quiz-button:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .references {
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .references h2 {
+      margin-top: 0;
+    }
+
+    .references p {
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .note {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media (max-width: 980px) {
+      :root {
+        --figure-width: calc(100vw - var(--gutter) * 2);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .huang-layout,
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prompt-head {
+        flex-direction: column;
+      }
+
+      .prompt-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .prompt-action {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .huang-side {
+        display: block;
+      }
+
+      .huang-side .frame,
+      .huang-stack .frame {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: auto;
+      }
+
+      .huang-layout img {
+        height: auto;
+      }
+
+      .story p {
+        font-size: 1.08rem;
+        line-height: 1.78;
+      }
+
+      .pull-end {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <img class="corner-logo" src="assets/catunderleaf.png" alt="MintTimes logo">
+      <p class="logo">MintTimes</p>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-shell">
+      <header class="hero">
+        <p class="kicker">Visual Culture</p>
+        <h1>When No One Cares If a Photo Is Real<br>Not Even the Photographers</h1>
+        <p class="dek">AI tools have generated hundreds of millions of images in weeks. Some professional photographers say they should carry on the role of defending visual truth, but across the entire chain from creator to consumer, almost no one is treating it as immediate.</p>
+        <div class="hero-meta">
+          <p class="byline">By Zhang Jinghao</p>
+          <p class="dateline">Apr. 9, 2026</p>
+        </div>
+      </header>
+
+      <figure class="body-figure">
+        <div class="grid-2">
+          <div class="frame"><img src="assets/image1.jpg" alt="Fan Weitao work, Tokyo photo 1"></div>
+          <div class="frame"><img src="assets/image2.jpg" alt="Fan Weitao work, Tokyo photo 2"></div>
+        </div>
+        <figcaption>Fan’s works shot in Tokyo. @飯團籽 / Fan Weitao.</figcaption>
+      </figure>
+
+      <section class="story">
+        <p class="lead">Fan Weitao is a freelance photographer based in Japan. After every shoot assignment, he backs up every RAW file to two cloud drives and his mechanical hard drive. The storage costs him around 1,000 Chinese yuan a year. He also records the whole shooting process on video, in case a client ever questions whether his images are real. “RAW files are not just material,” he said, speaking in Mandarin. “They are evidence that the work is authentic.”</p>
+
+        <p>Across the sea to the southwest, Alice Huang (who asked to be identified by a pseudonym), a civil servant in Guangzhou, recently use <a href="https://seed.bytedance.com/en/blog/deeper-thinking-more-accurate-generation-introducing-seedream-5-0-lite" target="_blank" rel="noreferrer">Seedream</a> edit in Doubao, ByteDance's AI image tool, and tried to clean up a holiday photo. But she thought the result looked a bit fake, and she closed the app. She has never labelled an AI-modified image before posting it online. She also does not plan to start.</p>
+
+        <p>Two different persons in different jobs. When one person spends money and time proving his photos are real, the other casually makes a photo less real, then moves on. Neither thinks this is a big deal.</p>
+
+        <p>And it shared indifference, coming from working professionals all the way down to casual phone users, may be the most underreported problem in now AI image explosion.</p>
+
+        <h2>The photographers who should care the most</h2>
+
+        <p>Fan is not unusual among professional photographers. Competition organizers now routinely require RAW file submissions. Clients sometimes ask for full production records. The infrastructure of proof is growing. Camera industries including <a href="https://petapixel.com/2024/01/02/cameras-content-authenticity-and-the-evolving-fight-against-ai-images/" target="_blank" rel="noreferrer">Sony</a>, <a href="https://www.nikonusa.com/content/nikon-authenticity-service" target="_blank" rel="noreferrer">Nikon</a>, and <a href="https://leica-camera.com/en-US/news/partnership-greater-trust-digital-photography-leica-and-content-authenticity-initiative" target="_blank" rel="noreferrer">Leica</a> had built <a href="https://c2pa.org" target="_blank" rel="noreferrer">C2PA</a> (Coalition for Content Provenance and Authenticity) digital signatures, a method of encoding birth certificate for photos, into their camera bodies in two years. In February 2026, Photo Mechanic, the industry-standard media browser for photojournalists, also announced C2PA support is in developing plan. Google's Pixel 10 has become the first consumer smartphone with C2PA feature built in, and more brands are taking part in it.</p>
+
+        <p>But adoption on the ground tells a different story. Fan's camera supports C2PA. He almost never turns it on because it increases storage cost. “It is a nice extra,” he said. “But I still trust RAW files more. Faking a RAW file is very hard.”</p>
+      </section>
+
+      <figure class="body-figure">
+        <div class="huang-layout">
+          <div class="huang-stack">
+            <div class="frame"><img src="assets/image3.jpg" alt="Huang Xinyi research trip photograph"></div>
+            <div class="frame"><img src="assets/huang-pic-2.jpg" alt="Huang Xinyi work in Xizang"></div>
+          </div>
+          <div class="huang-side">
+            <div class="frame"><img src="assets/image4.jpeg" alt="Article image associated with Huang Xinyi"></div>
+          </div>
+        </div>
+        <figcaption>Huang’s snapshot of Xizang Autonomous Region, Huang's work in Xizang and her article. Huang Xinyi.</figcaption>
+      </figure>
+
+      <section class="story">
+        <p>Huang Xinyi, a professional photographer and a photography instructor who is on a research trip, for photography, in Xizang Autonomous Region (Tibet), was even more direct in the audio meeting. Her camera also supports C2PA. However, she rarely uses it. When ask her about AI, “You do not need to get hung up on this question,” she said. “It is like asking a commercial photographer: do you retouch skin? Do you do post-production? Of course you do. It is the same logic.” She also teaches her students to use AI tools like Seedream and Kling, and sees artificial intelligence as an irreversible trend.</p>
+
+        <p>When the technology to certify photos is ready, but the photographers it was built for are not rushing to use it. And when even professionals dismissive, what happens further in the other user in the chain?</p>
+
+        <h2>The users who do not know and do not mind</h2>
+
+        <p><a href="https://news.gallup.com/poll/654905/americans-everyday-products-without-realizing.aspx" target="_blank" rel="noreferrer">A late 2024 Gallup survey</a> found only 36 per cent of Americans said they had used AI in the past week. When given a list of common examples, navigation apps, weather forecasts, streaming services, 99 per cent had used at least one.</p>
+
+        <p>Huang in Guangzhou offered a small illustration of what that problem reflects in daily life. She recently saw a friend's outdoor photos on WeChat Moments and could not recognize the person in them. “The eyes and the face shape had completely changed,” she said. “I asked my friend, ‘Is this you?’” Although she mentioned the AI labels, with a high degree possibility sticked by Chinese applications, for many times in interview, when asked whether she might label her own AI-modified photos, she still claimed she probably would not.</p>
+      </section>
+
+      <figure class="body-figure">
+        <div class="grid-2">
+          <div class="frame"><img src="assets/image5.jpg" alt="Liu Haiyue work with flowers"></div>
+          <div class="frame"><img src="assets/image6.jpeg" alt="Liu Haiyue work with planes"></div>
+        </div>
+        <figcaption>Liu’s works about flowers and planes. @曦涵 Mi Manchi / Liu Haiyue.</figcaption>
+      </figure>
+
+      <figure class="body-figure">
+        <div class="frame"><img src="assets/image7.jpeg" alt="Liu image edited by Seedream"></div>
+        <figcaption>Liu’s picture edited by Seedream.</figcaption>
+      </figure>
+
+      <section class="story">
+        <p>Liu Haiyue, a second-year film technology student and amateur photographer, uses Seedream to make some image for fun. He posts them to social media without any AI label, saying the images are casual and not serious enough to require one. His reasoning: “These images are not documentary in nature. Whether I label them or not does not really matter.” He has never heard of C2PA. When asked about if he is buying a new camera and two models had similar specs but only one supported C2PA, he said it would not influence his decision.</p>
+      </section>
+
+      <figure class="body-figure">
+        <div class="grid-4">
+          <div class="comparison-card">
+            <p class="comparison-label">Real</p>
+            <div class="frame"><img src="assets/image8.jpeg" alt="Comparison pair one, left image"></div>
+          </div>
+          <div class="comparison-card">
+            <p class="comparison-label">AI-Generated</p>
+            <div class="frame"><img src="assets/image9.jpeg" alt="Comparison pair one, right image"></div>
+          </div>
+          <div class="comparison-card">
+            <p class="comparison-label">Real</p>
+            <div class="frame"><img src="assets/image10.jpeg" alt="Comparison pair two, left image"></div>
+          </div>
+          <div class="comparison-card">
+            <p class="comparison-label">AI-Generated</p>
+            <div class="frame"><img src="assets/image11.jpeg" alt="Comparison pair two, right image"></div>
+          </div>
+        </div>
+        <figcaption>The picked photos I shot (left side) and the compared AI images I generated (right side) are used in text for Alice Huang.</figcaption>
+      </figure>
+
+      <section class="story">
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <p class="prompt-title">Prompt for the first right-side image</p>
+            <div class="prompt-actions">
+              <button class="prompt-action" type="button" data-copy-target="prompt-one">Copy</button>
+              <a class="prompt-action" href="https://gemini.google.com" target="_blank" rel="noreferrer" data-generate-target="prompt-one">Go Generate</a>
+            </div>
+          </div>
+          <pre class="prompt-code" id="prompt-one">Close-up portrait photograph of a calico cat in profile view, eyes gently closed, head slightly lowered. The cat is backlit by warm late afternoon sunlight filtering through green foliage. Strong rim lighting outlines the cat's fur, ears and whiskers with a golden glow. Individual fur hairs are visible along the edges, glowing translucent in the backlight. The cat's whiskers catch the light and appear as fine bright lines against the dark shadowed side of the face. The ear is slightly translucent showing a warm pink-orange tone where the light passes through. Background is heavily out of focus, showing soft circular bokeh in warm green and golden tones with dappled light coming through tree leaves. The cat's face is in partial shadow on the side facing the camera, with just enough fill light to show fur texture and the closed eyes. A tiny bit of pink tongue is barely visible. The overall mood is peaceful, quiet, warm. Shot on a telephoto lens, approximately 135mm, f/2.0, creating very shallow depth of field. ISO 400. Slight sensor noise visible in the darker shadow areas of the fur. Color temperature is warm, golden hour. The image is not overly sharp, it has the natural softness of a real telephoto lens at wide aperture, not AI-generated crispness. Vertical composition, portrait orientation.</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <p class="prompt-title">Prompt for the second right-side image</p>
+            <div class="prompt-actions">
+              <button class="prompt-action" type="button" data-copy-target="prompt-two">Copy</button>
+              <a class="prompt-action" href="https://gemini.google.com" target="_blank" rel="noreferrer" data-generate-target="prompt-two">Go Generate</a>
+            </div>
+          </div>
+          <pre class="prompt-code" id="prompt-two">Photograph taken from a pedestrian bridge looking down a narrow urban canal in an old neighborhood of Guangzhou, China. The canal runs straight toward the background where the Canton Tower and a cluster of modern glass skyscrapers are visible against an overcast sky. On both sides of the canal, densely packed old residential apartment buildings in faded pink, beige and yellow tones, 5 to 7 stories tall, with visible air conditioning units, laundry, exposed pipes, and weathered concrete walls. Power lines cross between the buildings. At the far end of the canal there is a small arched pedestrian stone bridge with a few people on it. Along the canal on both sides there are white stone balustrade railings. The canal water is murky dark green-grey and shows reflections of the buildings above. A few people are walking on both sides of the canal. The left side has some small shopfronts with Chinese signage. The overall light is flat and diffused, overcast day, no harsh shadows. Color palette is muted, slightly desaturated with a cool undertone. Shot on Fujifilm X-T4, 35mm f/2.8, ISO 200. Vertical composition, portrait orientation. The image feels like an everyday documentary street photograph, not stylized or dramatic. No HDR, no saturation boost. Slight vignetting at the corners.</pre>
+        </div>
+
+        <p class="caption-divider">Caption: The picked photos I shot (Left Side) and the compared AI images I generated (Right Side) are used in test for Alice Huang. In html file, you can try the random test about which one is not real (<a href="https://this-person-does-not-exist.com/en" target="_blank" rel="noreferrer">this-person-does-not-exist.com</a>) (<a href="https://picsum.photos" target="_blank" rel="noreferrer">picsum.photos</a>). You can also try to generate the images by clicking the bottoms, which leads you to <a href="https://gemini.google.com" target="_blank" rel="noreferrer">gemini.google.com</a>, log-in may be required. It’s even compared with pictures shot by camera. What captured by phone can be harder to recognize, because the pictures taken by phones are less detailed and has greater amounts which can be used in AI training.</p>
+
+        <div class="quiz-shell" aria-labelledby="ai-quiz-title">
+          <h3 class="quiz-title" id="ai-quiz-title">Can you spot the AI image?</h3>
+          <p class="quiz-intro">Click the image you think is AI-generated. Each time you change the set, the AI image is randomly placed on the left or right, and both image URLs get a random query parameter to reduce browser caching.</p>
+          <div class="quiz-grid" id="ai-quiz">
+            <figure class="quiz-card">
+              <img class="quiz-image" id="quiz-image-left" src="" alt="Quiz image on the left">
+            </figure>
+            <figure class="quiz-card">
+              <img class="quiz-image" id="quiz-image-right" src="" alt="Quiz image on the right">
+            </figure>
+          </div>
+          <div class="quiz-controls">
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+            <button class="quiz-button" id="quiz-refresh" type="button">Change Pic Sets</button>
+          </div>
+        </div>
+
+        <p>When I showed Huang two pairs of random images, one real photo and one AI-generated image in each pair, she identified the AI images correctly after some times. Her method: “The AI one seems blurry and no so clear in background. The real one had clearer details in subject and background.” But <a href="https://doi.org/10.1145/3729417" target="_blank" rel="noreferrer">a September 2025 study published by the Association for Computing Machinery</a> found, on average, humans can now distinguish AI-generated content from human-made content only 51 per cent of the time, no better than a coin toss. Huang got lucky with a blurry generation. The next one might not be blurry.</p>
+
+        <h2>The hobbyist who takes it more seriously than the professionals</h2>
+
+        <p>Oppositely, the most careful person who was interviewed was not a photographer at all, but a hobbyist. Zha Zhi (Screen Name) is an enthusiast who often generates anime-style images through <a href="https://novelai.net" target="_blank" rel="noreferrer">NovelAI</a> and <a href="https://github.com/compvis/stable-diffusion" target="_blank" rel="noreferrer">Stable Diffusion</a>. He said posts his work on <a href="https://pixiv.net" target="_blank" rel="noreferrer">Pixiv</a>, A Japanese illustration platform, and seriously labels every piece as AI-generated, because of <a href="https://www.pixiv.net/info.php?id=9640&amp;lang=en" target="_blank" rel="noreferrer">the platform requirements and rules</a>.</p>
+
+        <p>“I <strong>DO NOT</strong> consider these my own works,” he emphasized, “The model was trained on other artists' creations. What I actually do is write prompts and adjust parameters. The images belong to the model, not to me.”</p>
+
+        <p>He also used the pictures he generated to draw a clear line between what he does and what AI tools like <a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noreferrer">Nano Banana</a> (Google’s new image generation model) do. “AI anime generators create images from a not exact thing,” he explained, “Nano Banana often starts with a real photo and alters it. They are in completely different mechanisms.”</p>
+
+      </section>
+
+      <figure class="body-figure">
+        <div class="grid-2">
+          <div class="frame"><img src="assets/zha-zhi-1.png" alt="Image generated by Zha Zhi with NovelAI, pink outfit character"></div>
+          <div class="frame"><img src="assets/zha-zhi-2.png" alt="Image generated by Zha Zhi with NovelAI, blue-haired character"></div>
+        </div>
+        <figcaption>The pictures generated by Zha Zhi with NovelAI. He asked me to write like this instead of "Zha Zhi's pictures". Yes, he did.</figcaption>
+      </figure>
+
+      <section class="story">
+
+        <p>(Actually, Google’s Nano Banana can be used to make text-to-image generating, not as Zha Zhi said as just can be use image edits. However, what Zha Zhi makes sense that in AI Anime image generating communities, Nano Banana is more used by edits instead of text-to-image generating) (<em>Discord Group Anlatan</em>)</p>
+
+        <p>A hobbyist who generates pictures for fun has thought more carefully about labelling, ownership, and the difference between creating and altering than several of the professionals and everyday users I spoke with. Awareness, it turns out, does not depend on expertise. It depends on whether you would like to look honestly at what you are doing.</p>
+
+        <h2>The quiet collapse</h2>
+
+        <p>Google's Nano Banana edited <a href="https://www.androidcentral.com/apps-software/ai/google-says-nano-banana-drove-in-over-10-million-new-users-to-gemini-app" target="_blank" rel="noreferrer">more than 200 million images</a> within just a week of its launch in 2025. ByteDance's Seedream 5.0 Lite, released in February 2026, produces photorealistic images for 3.5 US cents each. The volume is growing. The cost is falling.</p>
+
+        <p>And across every level, from Fan Weitao, who supports C2PA in theory but leaves it off, to Huang Xinyi, who seems no reason to worry, to Liu Haiyue, who considers AI labels pointless for casual images, to Huang, who will not bother labelling her own posts, nobody is treating the erosion of visual trust as their problem.</p>
+
+        <p><a href="https://jsk.stanford.edu/news/seeing-no-longer-believing-artificial-intelligences-impact-photojournalism" target="_blank" rel="noreferrer">A 2024 Stanford JSK fellowship project</a> was titled <em>Seeing is no longer believing</em>. But perhaps a more accurate version is this: no one cares whether they are believing something real or not.</p>
+
+        <p class="pull-end">It may be the real crisis, not AI can fool us, but we have decided it does not matter.</p>
+
+        <section class="references">
+          <h2>Reference</h2>
+          <p class="note">(The Wikipedia Page is assistance for understanding, and NOT for strict reference value)</p>
+
+          <p>As good as a coin toss: Human detection of AI-generated content. (2025). <em>Communications of the ACM.</em> <a href="https://doi.org/10.1145/3729417" target="_blank" rel="noreferrer">https://doi.org/10.1145/3729417</a></p>
+          <p>ByteDance Seed. (n.d.). <em>Doubao text-to-image technical report released: Full disclosure of data processing, pre-training, and RLHF workflow.</em> <a href="https://seed.bytedance.com/en/blog/doubao-text-to-image-technical-report-released-full-disclosure-of-data-processing-pre-training-and-rlhf-workflow" target="_blank" rel="noreferrer">https://seed.bytedance.com/en/blog/doubao-text-to-image-technical-report-released-full-disclosure-of-data-processing-pre-training-and-rlhf-workflow</a></p>
+          <p>ByteDance Seed. (2025, December 3). <em>Seedream 4.5.</em> <a href="https://seed.bytedance.com/en/seedream4_5" target="_blank" rel="noreferrer">https://seed.bytedance.com/en/seedream4_5</a></p>
+          <p>ByteDance Seed. (2026, February 13). <em>Deeper thinking, more accurate generation: Introducing Seedream 5.0 Lite.</em> <a href="https://seed.bytedance.com/en/blog/deeper-thinking-more-accurate-generation-introducing-seedream-5-0-lite" target="_blank" rel="noreferrer">https://seed.bytedance.com/en/blog/deeper-thinking-more-accurate-generation-introducing-seedream-5-0-lite</a></p>
+          <p>Camera Bits. (2026, February 24). <em>Adding context to the Photo Mechanic content authenticity beta.</em> <a href="https://home.camerabits.com/adding-context-to-the-photo-mechanic-content-authenticity-beta/" target="_blank" rel="noreferrer">https://home.camerabits.com/adding-context-to-the-photo-mechanic-content-authenticity-beta/</a></p>
+          <p>Cameras, content authenticity, and the evolving fight against AI images. (2024, January 2). <em>PetaPixel.</em> <a href="https://petapixel.com/2024/01/02/cameras-content-authenticity-and-the-evolving-fight-against-ai-images/" target="_blank" rel="noreferrer">https://petapixel.com/2024/01/02/cameras-content-authenticity-and-the-evolving-fight-against-ai-images/</a></p>
+          <p>Carson, D. (2024, December 18). <em>Seeing is no longer believing: Artificial intelligence's impact on photojournalism.</em> John S. Knight Journalism Fellowships at Stanford University. <a href="https://jsk.stanford.edu/news/seeing-no-longer-believing-artificial-intelligences-impact-photojournalism" target="_blank" rel="noreferrer">https://jsk.stanford.edu/news/seeing-no-longer-believing-artificial-intelligences-impact-photojournalism</a></p>
+          <p>Coalition for Content Provenance and Authenticity. (n.d.). <em>C2PA.</em> <a href="https://c2pa.org" target="_blank" rel="noreferrer">https://c2pa.org</a></p>
+          <p>Gallup. (2025). <em>Americans use AI in everyday products without realizing it.</em> <a href="https://news.gallup.com/poll/654905/americans-everyday-products-without-realizing.aspx" target="_blank" rel="noreferrer">https://news.gallup.com/poll/654905/americans-everyday-products-without-realizing.aspx</a></p>
+          <p>Google. (n.d.). <em>Nano Banana image generation.</em> Google AI for Developers. <a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noreferrer">https://ai.google.dev/gemini-api/docs/image-generation</a></p>
+          <p>Google. (2025, August 26). <em>Introducing Gemini 2.5 Flash Image, our state-of-the-art image model.</em> Google Developers Blog. <a href="https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/" target="_blank" rel="noreferrer">https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/</a></p>
+          <p>Google brings content credentials to phones for the first time. (2025, August 20). <em>DPReview.</em> <a href="https://www.dpreview.com/news/0844251010/google-brings-content-credentials-to-phones-for-the-first-time" target="_blank" rel="noreferrer">https://www.dpreview.com/news/0844251010/google-brings-content-credentials-to-phones-for-the-first-time</a></p>
+          <p>Google DeepMind. (n.d.). <em>Gemini image—Nano Banana.</em> <a href="https://deepmind.google/models/gemini-image/" target="_blank" rel="noreferrer">https://deepmind.google/models/gemini-image/</a></p>
+          <p>Google Pixel 10 adds C2PA support to verify AI-generated media authenticity. (2025, September 11). <em>The Hacker News.</em> <a href="https://thehackernews.com/2025/09/google-pixel-10-adds-c2pa-support-to.html" target="_blank" rel="noreferrer">https://thehackernews.com/2025/09/google-pixel-10-adds-c2pa-support-to.html</a></p>
+          <p>Google Pixel 10 phones will narc on AI-edited images. (2025, August 20). <em>Engadget.</em> <a href="https://www.engadget.com/ai/google-pixel-10-phones-will-narc-on-ai-edited-images-161757203.html" target="_blank" rel="noreferrer">https://www.engadget.com/ai/google-pixel-10-phones-will-narc-on-ai-edited-images-161757203.html</a></p>
+          <p>Google's Nano Banana Pro hits key milestone, and it couldn't have come at a better time. (2026, January 14). <em>Android Central.</em> <a href="https://www.androidcentral.com/apps-software/ai/googles-nano-banana-pro-hits-key-milestone-and-it-couldnt-have-come-at-a-better-time" target="_blank" rel="noreferrer">https://www.androidcentral.com/apps-software/ai/googles-nano-banana-pro-hits-key-milestone-and-it-couldnt-have-come-at-a-better-time</a></p>
+          <p>Leica Camera. (2022). <em>Partnership for greater trust in digital photography: Leica and the content authenticity initiative.</em> <a href="https://leica-camera.com/en-US/news/partnership-greater-trust-digital-photography-leica-and-content-authenticity-initiative" target="_blank" rel="noreferrer">https://leica-camera.com/en-US/news/partnership-greater-trust-digital-photography-leica-and-content-authenticity-initiative</a></p>
+          <p>Lorem Picsum. (n.d.). <em>Lorem Picsum.</em> <a href="https://picsum.photos" target="_blank" rel="noreferrer">https://picsum.photos</a></p>
+          <p>Nikon. (n.d.). <em>Nikon Authenticity Service.</em> Nikon USA. <a href="https://www.nikonusa.com/content/nikon-authenticity-service" target="_blank" rel="noreferrer">https://www.nikonusa.com/content/nikon-authenticity-service</a></p>
+          <p>Photo Mechanic to support C2PA, giving photographers proof of authorship. (2026, February 26). <em>PetaPixel.</em> <a href="https://petapixel.com/2026/02/26/photo-mechanic-to-support-c2pa-giving-photographers-proof-of-authorship/" target="_blank" rel="noreferrer">https://petapixel.com/2026/02/26/photo-mechanic-to-support-c2pa-giving-photographers-proof-of-authorship/</a></p>
+          <p>pixiv Inc. (n.d.). <em>[pixiv] Guidelines.</em> <a href="https://www.pixiv.net/terms/?page=guideline&amp;lang=en" target="_blank" rel="noreferrer">https://www.pixiv.net/terms/?page=guideline&amp;lang=en</a></p>
+          <p>pixiv Inc. (2023, May 31). <em>Updates to the pixiv Service Master Terms of Use/Guidelines regarding the use of AI technology.</em> pixiv. <a href="https://www.pixiv.net/info.php?id=9640&amp;lang=en" target="_blank" rel="noreferrer">https://www.pixiv.net/info.php?id=9640&amp;lang=en</a></p>
+          <p>This Person Does Not Exist. (n.d.). <em>This person does not exist.</em> <a href="https://this-person-does-not-exist.com/en" target="_blank" rel="noreferrer">https://this-person-does-not-exist.com/en</a></p>
+          <p>Wikipedia contributors. (2026, April 6). Nano Banana. In <em>Wikipedia, The Free Encyclopedia.</em> <a href="https://en.wikipedia.org/wiki/Nano_Banana" target="_blank" rel="noreferrer">https://en.wikipedia.org/wiki/Nano_Banana</a></p>
+        </section>
+      </section>
+    </article>
+  </main>
+  <script>
+    (function () {
+      var leftImage = document.getElementById("quiz-image-left");
+      var rightImage = document.getElementById("quiz-image-right");
+      var refreshButton = document.getElementById("quiz-refresh");
+      var feedback = document.getElementById("quiz-feedback");
+      if (!leftImage || !rightImage || !refreshButton || !feedback) return;
+
+      var state = {
+        answered: false,
+        aiSide: "left",
+        lastAiIndex: null,
+        isLoading: false
+      };
+      var localAiImages = [
+        "assets/ai-local-1.png",
+        "assets/ai-local-2.png",
+        "assets/ai-local-3.png",
+        "assets/ai-local-4.png",
+        "assets/ai-local-5.png",
+        "assets/ai-local-6.png",
+        "assets/ai-local-7.png",
+        "assets/ai-local-8.png",
+        "assets/ai-local-9.png",
+        "assets/ai-local-10.png",
+        "assets/ai-local-11.png"
+      ];
+
+      function cacheBusted(url) {
+        var separator = url.indexOf("?") === -1 ? "?" : "&";
+        return url + separator + "cb=" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function buildAiUrl() {
+        var randomIndex = Math.floor(Math.random() * localAiImages.length);
+        while (randomIndex === state.lastAiIndex && localAiImages.length > 1) {
+          randomIndex = Math.floor(Math.random() * localAiImages.length);
+        }
+        state.lastAiIndex = randomIndex;
+        return localAiImages[randomIndex];
+      }
+
+      function setFeedback(message, kind) {
+        feedback.textContent = message;
+        feedback.setAttribute("data-state", kind || "");
+      }
+
+      function setLoadingState(isLoading) {
+        state.isLoading = isLoading;
+        refreshButton.disabled = isLoading;
+        refreshButton.textContent = isLoading ? "Loading..." : "Change Pic Sets";
+      }
+
+      function loadRound() {
+        if (state.isLoading) return;
+        setLoadingState(true);
+        state.answered = false;
+        state.aiSide = Math.random() < 0.5 ? "left" : "right";
+        setFeedback(" ");
+
+        var aiUrl = buildAiUrl();
+        var realUrl = cacheBusted("https://picsum.photos/500");
+        leftImage.src = "";
+        rightImage.src = "";
+
+        if (state.aiSide === "left") {
+          leftImage.dataset.kind = "ai";
+          rightImage.dataset.kind = "real";
+          leftImage.src = aiUrl;
+          rightImage.src = realUrl;
+        } else {
+          leftImage.dataset.kind = "real";
+          rightImage.dataset.kind = "ai";
+          leftImage.src = realUrl;
+          rightImage.src = aiUrl;
+        }
+
+        window.setTimeout(function () {
+          setLoadingState(false);
+        }, 1200);
+      }
+
+      function handleGuess(side) {
+        if (state.answered) return;
+        state.answered = true;
+
+        if (side === state.aiSide) {
+          setFeedback("Correct. Nicely spotted.", "success");
+        } else {
+          setFeedback("Collected your data. Just kidding.", "error");
+        }
+      }
+
+      leftImage.addEventListener("click", function () {
+        handleGuess("left");
+      });
+
+      rightImage.addEventListener("click", function () {
+        handleGuess("right");
+      });
+
+      refreshButton.addEventListener("click", loadRound);
+
+      document.querySelectorAll("[data-copy-target]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var targetId = button.getAttribute("data-copy-target");
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          navigator.clipboard.writeText(target.textContent).then(function () {
+            var originalText = button.textContent;
+            button.textContent = "Copied";
+            window.setTimeout(function () {
+              button.textContent = originalText;
+            }, 1200);
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-generate-target]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var targetId = link.getAttribute("data-generate-target");
+          var target = document.getElementById(targetId);
+          if (!target) return;
+          navigator.clipboard.writeText(target.textContent);
+        });
+      });
+
+      loadRound();
+    }());
+  </script>
+</body>
+</html>
